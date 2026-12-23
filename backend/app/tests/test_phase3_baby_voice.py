@@ -86,11 +86,16 @@ def test_baby_voice_overview_and_personalization():
     assert len(data["messages"]) >= 8
     assert len(data["reminders"]) == 4
 
-    # Check personalization replaced placeholders
+    # Check personalization replaced placeholders and always uses "Mommy" (never user's personal name)
     featured = data["featured_message"]
     assert "{mother_name}" not in featured["personalized_text"]
     assert "{baby_name}" not in featured["personalized_text"]
     assert "{week}" not in featured["personalized_text"]
+    assert featured["personalized_text"].startswith("Mommy")
+    for msg in data["messages"]:
+        assert msg["personalized_text"].startswith("Mommy")
+        assert "Meera" not in msg["personalized_text"]
+        assert "Nair" not in msg["personalized_text"]
 
     # Filter by category
     filtered = client.get("/api/baby-voice/messages?category=hydration", headers=headers)

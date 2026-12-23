@@ -1,9 +1,14 @@
+from datetime import date
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.models.baby import BabyDevelopmentContent
+from app.models.baby_movement import BabyMovementEntry
+from app.models.baby_voice import ReminderSchedule
+from app.models.family_appointments import PrenatalAppointment
+from app.models.medical_report import MedicalReport
 from app.models.user import User
 from app.schemas.dashboard import (
     DashboardBabyOverview,
@@ -96,11 +101,39 @@ def get_dashboard(
         ),
     )
 
+    upcoming_appointments_count = (
+        db.query(PrenatalAppointment)
+        .filter(
+            PrenatalAppointment.user_id == current_user.id,
+            PrenatalAppointment.status == "upcoming",
+            PrenatalAppointment.appointment_date >= date.today(),
+        )
+        .count()
+    )
+    todays_reminders_count = (
+        db.query(ReminderSchedule)
+        .filter(
+            ReminderSchedule.user_id == current_user.id,
+            ReminderSchedule.is_enabled.is_(True),
+        )
+        .count()
+    )
+    recent_movements_count = (
+        db.query(BabyMovementEntry)
+        .filter(BabyMovementEntry.user_id == current_user.id)
+        .count()
+    )
+    recent_reports_count = (
+        db.query(MedicalReport)
+        .filter(MedicalReport.user_id == current_user.id)
+        .count()
+    )
+
     quick_info = DashboardQuickInfo(
-        upcoming_appointments_count=0,
-        todays_reminders_count=0,
-        recent_movements_count=0,
-        recent_reports_count=0,
+        upcoming_appointments_count=upcoming_appointments_count,
+        todays_reminders_count=todays_reminders_count,
+        recent_movements_count=recent_movements_count,
+        recent_reports_count=recent_reports_count,
         nutrition_tip=nutrition_tip,
     )
 

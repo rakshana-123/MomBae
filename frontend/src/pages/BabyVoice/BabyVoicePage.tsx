@@ -1,18 +1,22 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Bell,
   Check,
   Clock,
   Heart,
   History,
+  MessageCircleHeart,
   Moon,
   Pause,
   Play,
   Plus,
   RotateCcw,
+  Sliders,
   Sparkles,
   Trash2,
   Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { babyVoiceApi } from '../../services/api';
 import type { BabyVoiceMessage, BabyVoiceOverview, ReminderSchedule } from '../../types/babyVoice';
@@ -21,6 +25,65 @@ import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { AlertBanner } from '../../components/common/AlertBanner';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import {
+  LOTTIE_VOICE_ID,
+  generateBabyQuestionReply,
+  getAvailableBabyVoices,
+  getPreferredVoiceUri,
+  getVoiceMuteState,
+  getVoiceVolume,
+  isChildlikeVoice,
+  isTtsSupported,
+  selectBabyVoice,
+  setPreferredVoiceUri,
+  setVoiceMuteState,
+  setVoiceVolume,
+  speakBabyDialogue,
+  stopBabySpeech,
+} from '../../utils/babyVoiceTts';
+
+const INTERACTIVE_CONVERSATION_PROMPTS = [
+  {
+    id: 'hi',
+    prompt: 'Hi sweetie!',
+    title: 'Baby Says Hi!',
+    mood: 'excited',
+    reply: (week: number) =>
+      `Mommyyy! Hiii Mommy! I'm so happy you're talking to me in week ${week}! I love hearing your voice!`,
+  },
+  {
+    id: 'feeling',
+    prompt: 'How are you feeling?',
+    title: 'Cozy Inside',
+    mood: 'happy',
+    reply: (week: number) =>
+      `Mommy, I feel so warm, safe, and cozy inside! Every day in week ${week} is a little adventure with you!`,
+  },
+  {
+    id: 'hug',
+    prompt: 'Send me a little hug',
+    title: 'Tiny Belly Hug',
+    mood: 'calm',
+    reply: () =>
+      'Mommy, here is the biggest, softest tiny hug from me... Put your hand on your belly and feel how much I love you!',
+  },
+  {
+    id: 'water',
+    prompt: 'Did I drink enough water?',
+    title: 'Hydration Cheer',
+    mood: 'happy',
+    reply: () =>
+      "Mommy, don't forget to drink some water! Let's take a nice, slow sip together right now!",
+  },
+  {
+    id: 'night',
+    prompt: 'Goodnight, little one',
+    title: 'Bedtime Whisper',
+    mood: 'calm',
+    reply: () =>
+      "Mommy, goodnight... Thank you for loving me all day long. Sweet dreams, I'm right here beside you!",
+  },
+];
 
 const CATEGORY_OPTIONS = [
   { id: 'all', label: 'All Moments' },
@@ -43,14 +106,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   encouragement: 'Encouragement',
 };
 
-function getSpeechRate(speed: string, style: string): number {
-  let base = 1.0;
-  if (speed === 'slow') base = 0.85;
-  else if (speed === 'fast') base = 1.12;
-  if (style === 'gentle_lullaby') base = Math.min(base, 0.88);
-  return base;
-}
-
 export const BabyVoicePage: React.FC = () => {
   const [overview, setOverview] = useState<BabyVoiceOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -60,6 +115,20 @@ export const BabyVoicePage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeMessage, setActiveMessage] = useState<BabyVoiceMessage | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [mouthOpen, setMouthOpen] = useState(0);
+  const [questionInput, setQuestionInput] = useState('');
+  const [lastAskedQuestion, setLastAskedQuestion] = useState<string | null>(null);
+
+  // Mute & Voice Settings
+  const [isMuted, setIsMuted] = useState<boolean>(() => getVoiceMuteState());
+  const [volume, setVolume] = useState<number>(() => getVoiceVolume());
+  const [preferredVoiceUri, setPreferredVoiceUriState] = useState<string>(() =>
+    getPreferredVoiceUri()
+  );
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>(() =>
+    getAvailableBabyVoices()
+  );
+  const [showVoiceSettings, setShowVoiceSettings] = useState(false);
 
   // Add reminder form
   const [showAddForm, setShowAddForm] = useState(false);
@@ -69,8 +138,19 @@ export const BabyVoicePage: React.FC = () => {
   const [newFrequency, setNewFrequency] = useState('daily');
   const [savingReminder, setSavingReminder] = useState(false);
 
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  const ttsSupported = isTtsSupported();
+
+  useEffect(() => {
+    if (!ttsSupported) return;
+    const refreshVoices = () => {
+      setAvailableVoices(getAvailableBabyVoices());
+    };
+    refreshVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
+    };
+  }, [ttsSupported]);
 
   const loadOverview = useCallback(async () => {
     try {
@@ -88,59 +168,133 @@ export const BabyVoicePage: React.FC = () => {
   useEffect(() => {
     loadOverview();
     return () => {
-      if (ttsSupported) {
-        window.speechSynthesis.cancel();
-      }
+      stopBabySpeech();
     };
-  }, [loadOverview, ttsSupported]);
+  }, [loadOverview]);
 
   const stopSpeaking = useCallback(() => {
-    if (ttsSupported) {
-      window.speechSynthesis.cancel();
-    }
+    stopBabySpeech();
     setIsSpeaking(false);
-  }, [ttsSupported]);
+    setMouthOpen(0);
+  }, []);
+
+  const handleToggleMute = () => {
+    const next = !isMuted;
+    setIsMuted(next);
+    setVoiceMuteState(next);
+    if (next && isSpeaking) {
+      stopSpeaking();
+    }
+  };
+
+  const handleVoiceChange = (uri: string) => {
+    setPreferredVoiceUriState(uri);
+    setPreferredVoiceUri(uri);
+  };
+
+  const handleVolumeChange = (val: number) => {
+    setVolume(val);
+    setVoiceVolume(val);
+  };
+
+  const speakCustomDialogue = useCallback(
+    (msg: BabyVoiceMessage, logHistory = true) => {
+      setActiveMessage(msg);
+      speakBabyDialogue({
+        text: msg.personalized_text,
+        mood: msg.voice_mood,
+        speed: overview?.voice_speed || 'normal',
+        style: overview?.voice_style || 'warm_gentle',
+        preferredVoiceUri,
+        muted: isMuted,
+        volume,
+        onStart: () => setIsSpeaking(true),
+        onMouthChange: (open) => setMouthOpen(open),
+        onEnd: () => {
+          setIsSpeaking(false);
+          setMouthOpen(0);
+        },
+      });
+
+      if (logHistory && msg.id > 0) {
+        babyVoiceApi
+          .logPlay({
+            message_id: msg.id,
+            category: msg.category,
+            status: 'played',
+          })
+          .then((item) => {
+            setOverview((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    history: [item, ...prev.history.filter((h) => h.id !== item.id)].slice(0, 15),
+                  }
+                : prev
+            );
+          })
+          .catch(() => {
+            // Non-blocking history log
+          });
+      }
+    },
+    [isMuted, overview?.voice_speed, overview?.voice_style, preferredVoiceUri, volume]
+  );
 
   const speakMessage = useCallback(
     async (msg: BabyVoiceMessage) => {
-      setActiveMessage(msg);
-      stopSpeaking();
-
-      if (ttsSupported) {
-        const utterance = new SpeechSynthesisUtterance(msg.personalized_text);
-        utterance.rate = overview ? getSpeechRate(overview.voice_speed, overview.voice_style) : 0.95;
-        utterance.pitch = msg.voice_mood === 'calm' ? 1.05 : 1.15;
-        utterance.onstart = () => setIsSpeaking(true);
-        utterance.onend = () => setIsSpeaking(false);
-        utterance.onerror = () => setIsSpeaking(false);
-        utteranceRef.current = utterance;
-        window.speechSynthesis.speak(utterance);
-      } else {
-        // Fallback visual pulse if browser TTS isn't available
-        setIsSpeaking(true);
-        setTimeout(() => setIsSpeaking(false), 3000);
-      }
-
-      try {
-        const item = await babyVoiceApi.logPlay({
-          message_id: msg.id,
-          category: msg.category,
-          status: 'played',
-        });
-        setOverview((prev) =>
-          prev
-            ? {
-                ...prev,
-                history: [item, ...prev.history.filter((h) => h.id !== item.id)].slice(0, 15),
-              }
-            : prev
-        );
-      } catch {
-        // Non-blocking history log
-      }
+      setLastAskedQuestion(null);
+      speakCustomDialogue(msg, true);
     },
-    [overview, stopSpeaking, ttsSupported]
+    [speakCustomDialogue]
   );
+
+  const handleInteractivePrompt = (item: (typeof INTERACTIVE_CONVERSATION_PROMPTS)[number]) => {
+    const week = overview?.current_week || 12;
+    setLastAskedQuestion(item.prompt);
+    const replyMsg: BabyVoiceMessage = {
+      id: -1,
+      category: 'encouragement',
+      title: item.title,
+      message_text: item.reply(week),
+      personalized_text: item.reply(week),
+      voice_mood: item.mood,
+    };
+    speakCustomDialogue(replyMsg, false);
+  };
+
+  const handleAskBabyQuestion = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = questionInput.trim();
+    if (!trimmed) return;
+    const week = overview?.current_week || 12;
+    const reply = generateBabyQuestionReply(trimmed, week, overview?.baby_nickname || 'Little One');
+    setLastAskedQuestion(trimmed);
+    setQuestionInput('');
+    const replyMsg: BabyVoiceMessage = {
+      id: -3,
+      category: 'encouragement',
+      title: reply.title,
+      message_text: reply.text,
+      personalized_text: reply.text,
+      voice_mood: reply.mood,
+    };
+    speakCustomDialogue(replyMsg, false);
+  };
+
+  const handleSpeakReminder = (rem: ReminderSchedule) => {
+    setLastAskedQuestion(null);
+    const reminderText = `Mommy, gentle reminder for ${rem.label}! Let's take care of ourselves together.`;
+    const remMsg: BabyVoiceMessage = {
+      id: -2,
+      category: rem.category,
+      title: rem.label,
+      message_text: reminderText,
+      personalized_text: reminderText,
+      voice_mood: 'happy',
+    };
+    speakCustomDialogue(remMsg, false);
+  };
 
   const handleReminderAction = async (
     reminder: ReminderSchedule,
@@ -256,6 +410,13 @@ export const BabyVoicePage: React.FC = () => {
   }
 
   const currentMsg = activeMessage || overview.featured_message;
+  const usingLottieAudio = !preferredVoiceUri || preferredVoiceUri === LOTTIE_VOICE_ID;
+  const activeVoiceObj = usingLottieAudio ? null : selectBabyVoice(preferredVoiceUri);
+  const activeVoiceLabel = usingLottieAudio
+    ? 'Lottie (ElevenLabs Baby Voice)'
+    : activeVoiceObj
+      ? activeVoiceObj.name
+      : overview.voice_style.replace('_', ' ');
 
   return (
     <div className="space-y-6">
@@ -266,16 +427,36 @@ export const BabyVoicePage: React.FC = () => {
             Baby Voice
           </h1>
           <p className="text-sm text-deep-sage/75 mt-1">
-            Affectionate, gentle reminders spoken from {overview.baby_nickname} to keep you comforted and cared for.
+            Affectionate, gentle reminders spoken from {overview.baby_nickname} directly to Mommy.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-medium text-deep-sage/80 bg-white px-3.5 py-2 rounded-xl border border-deep-sage/10 self-start">
-          <Moon className="h-4 w-4 text-baby-blue" />
-          <span>
-            Quiet Hours: {overview.quiet_hours_start} – {overview.quiet_hours_end}
-            {overview.is_quiet_hours ? ' (Active)' : ''}
-          </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleMute}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-deep-sage/15 bg-white px-3 py-2 text-xs font-medium text-deep-sage hover:bg-soft-sage/40 transition"
+          >
+            {isMuted ? <VolumeX className="h-4 w-4 text-warm-rose" /> : <Volume2 className="h-4 w-4 text-deep-sage" />}
+            <span>{isMuted ? 'Muted' : 'Sound On'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowVoiceSettings((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-deep-sage/15 bg-white px-3 py-2 text-xs font-medium text-deep-sage hover:bg-soft-sage/40 transition"
+          >
+            <Sliders className="h-4 w-4 text-deep-sage" />
+            <span>Voice Settings</span>
+          </button>
+
+          <div className="flex items-center gap-2 text-xs font-medium text-deep-sage/80 bg-white px-3.5 py-2 rounded-xl border border-deep-sage/10">
+            <Moon className="h-4 w-4 text-baby-blue" />
+            <span>
+              Quiet: {overview.quiet_hours_start} – {overview.quiet_hours_end}
+              {overview.is_quiet_hours ? ' (Active)' : ''}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -285,8 +466,65 @@ export const BabyVoicePage: React.FC = () => {
       {!ttsSupported && (
         <AlertBanner
           type="info"
-          message="Your browser does not support Text-to-Speech audio. You can still read every Baby Voice note and use the animated avatar."
+          message="Audio playback is unavailable in this browser. Text fallback is active—you can read every Baby Voice message with the animated avatar."
         />
+      )}
+
+      {ttsSupported && isMuted && (
+        <AlertBanner
+          type="info"
+          message="Baby Voice audio is currently muted. Unmute anytime to hear your baby's voice—text fallback remains active."
+        />
+      )}
+
+      {showVoiceSettings && (
+        <Card padding="md" className="bg-warm-cream/40 border-warm-rose/30 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-base font-semibold text-deep-sage">
+              Baby Voice Settings
+            </h2>
+            <Link to="/settings" className="text-xs font-semibold text-deep-sage hover:underline">
+              Speed & Quiet Hours in Settings →
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-medium text-deep-sage mb-1">
+                Childlike / Gentle Voice
+              </label>
+              <select
+                value={preferredVoiceUri}
+                onChange={(e) => handleVoiceChange(e.target.value)}
+                className="w-full rounded-xl border border-deep-sage/15 bg-white px-3 py-2 text-sm text-deep-sage"
+              >
+                <option value="">
+                  Lottie – Young British Baby Voice (ElevenLabs Audio) ★ Default
+                </option>
+                {availableVoices.map((v) => (
+                  <option key={v.voiceURI} value={v.voiceURI}>
+                    {v.name} ({v.lang}){isChildlikeVoice(v) ? ' ★ Childlike' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-deep-sage mb-1">
+                Voice Volume ({Math.round(volume * 100)}%)
+              </label>
+              <input
+                type="range"
+                min={0.2}
+                max={1}
+                step={0.05}
+                value={volume}
+                onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                className="w-full accent-deep-sage mt-2"
+              />
+            </div>
+          </div>
+        </Card>
       )}
 
       {/* Due Reminders Banner */}
@@ -339,6 +577,7 @@ export const BabyVoicePage: React.FC = () => {
         <div className="grid gap-6 md:grid-cols-[220px_1fr] items-center">
           <BabyAvatar
             isSpeaking={isSpeaking}
+            mouthOpen={mouthOpen}
             mood={currentMsg.voice_mood}
             babyNickname={overview.baby_nickname}
             week={overview.current_week}
@@ -351,11 +590,16 @@ export const BabyVoicePage: React.FC = () => {
                 {CATEGORY_LABELS[currentMsg.category] || currentMsg.category}
               </span>
               <span className="text-xs text-deep-sage/65 capitalize">
-                Mood: {currentMsg.voice_mood} • Voice: {overview.voice_style.replace('_', ' ')}
+                Mood: {currentMsg.voice_mood} • Voice: {activeVoiceLabel}
               </span>
             </div>
 
             <div className="rounded-2xl bg-white/95 p-5 border border-deep-sage/10 shadow-xs">
+              {lastAskedQuestion && (
+                <p className="text-xs font-medium text-deep-sage/60 mb-1.5">
+                  Mommy asked: “{lastAskedQuestion}”
+                </p>
+              )}
               <h2 className="font-serif text-lg font-semibold text-deep-sage mb-2">
                 “{currentMsg.title}”
               </h2>
@@ -390,6 +634,40 @@ export const BabyVoicePage: React.FC = () => {
               >
                 Replay
               </Button>
+            </div>
+
+            {/* Interactive Conversation */}
+            <div className="pt-2 border-t border-deep-sage/10 space-y-3">
+              <p className="text-xs font-semibold text-deep-sage/75 flex items-center gap-1.5">
+                <MessageCircleHeart className="h-3.5 w-3.5 text-warm-rose" />
+                <span>Talk or Ask {overview.baby_nickname} Anything</span>
+              </p>
+
+              <form onSubmit={handleAskBabyQuestion} className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={questionInput}
+                  onChange={(e) => setQuestionInput(e.target.value)}
+                  placeholder="Ask baby anything (e.g., How big are you? Did I drink enough water?)"
+                  className="flex-1 rounded-xl border border-deep-sage/15 bg-white px-3.5 py-2 text-sm text-deep-sage placeholder:text-deep-sage/45 focus:outline-none focus:ring-2 focus:ring-deep-sage/25"
+                />
+                <Button type="submit" size="sm" variant="primary" leftIcon={<Play className="h-3.5 w-3.5" />}>
+                  Ask & Hear Reply
+                </Button>
+              </form>
+
+              <div className="flex flex-wrap gap-2">
+                {INTERACTIVE_CONVERSATION_PROMPTS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleInteractivePrompt(item)}
+                    className="rounded-full bg-soft-sage/50 hover:bg-soft-sage px-3 py-1.5 text-xs font-medium text-deep-sage transition"
+                  >
+                    “{item.prompt}”
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -580,6 +858,15 @@ export const BabyVoicePage: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleSpeakReminder(rem)}
+                      className="rounded-lg p-1.5 text-deep-sage/70 hover:bg-warm-cream hover:text-deep-sage transition"
+                      title="Hear baby speak this reminder"
+                      aria-label={`Hear reminder ${rem.label}`}
+                    >
+                      <Play className="h-3.5 w-3.5" />
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleToggleReminder(rem)}

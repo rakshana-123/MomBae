@@ -17,7 +17,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Menstrual cycle begins", "Uterine lining prepares for a new cycle"],
         "mother_changes": "Normal menstrual period and hormonal reset.",
         "mother_care_tips": "Begin or continue taking a daily prenatal vitamin with folic acid as recommended by your healthcare provider.",
-        "daily_baby_note": "Mumma, our beautiful journey is just beginning to take shape!"
+        "daily_baby_note": "Mommy, our beautiful journey is just beginning to take shape!"
     },
     {
         "week": 2, "trimester": 1, "size_comparison": "Ovulation & fertilization window",
@@ -31,7 +31,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Ovulation occurs", "Fertilization may take place"],
         "mother_changes": "Subtle ovulation signs such as mild cramping or changes in cervical mucus.",
         "mother_care_tips": "Stay hydrated, eat balanced whole foods, and avoid alcohol and smoking.",
-        "daily_baby_note": "Mumma, every big dream starts with the tiniest spark!"
+        "daily_baby_note": "Mommy, every big dream starts with the tiniest spark!"
     },
     {
         "week": 3, "trimester": 1, "size_comparison": "Pinhead (Blastocyst)",
@@ -45,7 +45,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Rapid cell division", "Blastocyst reaches the uterus"],
         "mother_changes": "Usually no noticeable symptoms yet; mild spotting can occasionally occur.",
         "mother_care_tips": "Continue daily folic acid and gentle, balanced nutrition.",
-        "daily_baby_note": "Mumma, I am a tiny cluster of cells finding my cozy home!"
+        "daily_baby_note": "Mommy, I am a tiny cluster of cells finding my cozy home!"
     },
     {
         "week": 4, "trimester": 1, "size_comparison": "Poppy seed",
@@ -59,7 +59,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Implantation complete", "hCG hormone rises"],
         "mother_changes": "Missed period, mild fatigue, breast tenderness, or subtle bloating.",
         "mother_care_tips": "If you have a positive test, schedule your first prenatal appointment.",
-        "daily_baby_note": "Mumma, I'm as tiny as a poppy seed and nestled safely inside!"
+        "daily_baby_note": "Mommy, I'm as tiny as a poppy seed and nestled safely inside!"
     },
     {
         "week": 5, "trimester": 1, "size_comparison": "Sesame seed",
@@ -73,7 +73,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Neural tube forms", "Early cardiac tube begins beating"],
         "mother_changes": "Morning sickness, heightened sense of smell, fatigue, and frequent urination may start.",
         "mother_care_tips": "Eat small, frequent meals and sip water or ginger tea if feeling nauseous.",
-        "daily_baby_note": "Mumma, my tiny heart tube just started its very first rhythm!"
+        "daily_baby_note": "Mommy, my tiny heart tube just started its very first rhythm!"
     },
     {
         "week": 6, "trimester": 1, "size_comparison": "Sweet pea / Lentil",
@@ -87,7 +87,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Arm and leg buds appear", "Early facial structures begin"],
         "mother_changes": "Nausea, food aversions, mood shifts, and breast soreness are common.",
         "mother_care_tips": "Rest whenever you feel tired and keep plain crackers nearby in the morning.",
-        "daily_baby_note": "Mumma, don't forget to rest and take care of yourself today!"
+        "daily_baby_note": "Mommy, don't forget to rest and take care of yourself today!"
     },
     {
         "week": 7, "trimester": 1, "size_comparison": "Blueberry",
@@ -101,7 +101,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Hand and foot paddles form", "Brain grows rapidly"],
         "mother_changes": "Increased fatigue and nausea; hormone levels continue rising.",
         "mother_care_tips": "Stay hydrated with small sips throughout the day and prioritize sleep.",
-        "daily_baby_note": "Mumma, I'm the size of a little blueberry and growing fast!"
+        "daily_baby_note": "Mommy, I'm the size of a little blueberry and growing fast!"
     },
     {
         "week": 8, "trimester": 1, "size_comparison": "Raspberry",
@@ -115,7 +115,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Subtle early movements begin", "Fingers and toes start forming"],
         "mother_changes": "Bloating, mild cramping as the uterus expands, and vivid dreams.",
         "mother_care_tips": "Wear comfortable, supportive clothing and eat fibre-rich foods for digestion.",
-        "daily_baby_note": "Mumma, let's drink some water together today!"
+        "daily_baby_note": "Mommy, let's drink some water together today!"
     },
     {
         "week": 9, "trimester": 1, "size_comparison": "Grape / Cherry",
@@ -129,7 +129,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Heart valves develop", "Basic body plan complete"],
         "mother_changes": "Fatigue and nausea may peak around weeks 9–10.",
         "mother_care_tips": "Eat nutrient-dense snacks like nuts, fruits, or yogurt if full meals feel heavy.",
-        "daily_baby_note": "Mumma, I'm the size of a sweet cherry now!"
+        "daily_baby_note": "Mommy, I'm the size of a sweet cherry now!"
     },
     {
         "week": 10, "trimester": 1, "size_comparison": "Strawberry / Kumquat",
@@ -143,7 +143,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Transition from embryo to fetus", "Fingers and toes separate"],
         "mother_changes": "Visible veins due to increased blood volume; waistline may feel slightly snug.",
         "mother_care_tips": "Discuss upcoming first-trimester screening tests with your doctor.",
-        "daily_baby_note": "Mumma, I'm growing stronger every single week!"
+        "daily_baby_note": "Mommy, I'm growing stronger every single week!"
     },
     {
         "week": 11, "trimester": 1, "size_comparison": "Fig",
@@ -157,7 +157,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Bones begin hardening", "Hands can curl into fists"],
         "mother_changes": "Nausea may begin easing for some mothers; energy slowly starts returning.",
         "mother_care_tips": "Include calcium- and vitamin D-rich foods to support bone development.",
-        "daily_baby_note": "Mumma, have you had a nourishing breakfast today?"
+        "daily_baby_note": "Mommy, have you had a nourishing breakfast today?"
     },
     {
         "week": 12, "trimester": 1, "size_comparison": "Plum / Lime",
@@ -171,7 +171,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["End of First Trimester", "Reflexes and sucking motions develop"],
         "mother_changes": "Uterus rises slightly above the pelvic bone; nausea often improves.",
         "mother_care_tips": "Celebrate reaching the end of Trimester 1 and keep up regular prenatal visits.",
-        "daily_baby_note": "Mumma, we reached week 12 together!"
+        "daily_baby_note": "Mommy, we reached week 12 together!"
     },
     {
         "week": 13, "trimester": 2, "size_comparison": "Peach / Lemon",
@@ -185,7 +185,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Second Trimester begins", "Unique fingerprints form"],
         "mother_changes": "Often called the 'honeymoon phase' as fatigue and nausea lighten.",
         "mother_care_tips": "Enjoy gentle prenatal walks or stretching if cleared by your doctor.",
-        "daily_baby_note": "Mumma, hello from the second trimester!"
+        "daily_baby_note": "Mommy, hello from the second trimester!"
     },
     {
         "week": 14, "trimester": 2, "size_comparison": "Nectarine / Small Apple",
@@ -199,7 +199,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Facial expressions begin", "Fine lanugo hair appears"],
         "mother_changes": "Increased appetite and a gentle, visible baby bump may appear.",
         "mother_care_tips": "Focus on iron- and protein-rich meals to support growing blood volume.",
-        "daily_baby_note": "Mumma, let's eat something healthy and colourful today!"
+        "daily_baby_note": "Mommy, let's eat something healthy and colourful today!"
     },
     {
         "week": 15, "trimester": 2, "size_comparison": "Apple / Orange",
@@ -213,7 +213,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Light sensitivity begins", "Taste buds develop"],
         "mother_changes": "Nasal congestion or mild nosebleeds can happen due to increased blood flow.",
         "mother_care_tips": "Use a cool-mist humidifier and stay well hydrated.",
-        "daily_baby_note": "Mumma, I'm the size of a crisp apple today!"
+        "daily_baby_note": "Mommy, I'm the size of a crisp apple today!"
     },
     {
         "week": 16, "trimester": 2, "size_comparison": "Avocado",
@@ -227,7 +227,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Head held more upright", "Ear bones begin hardening"],
         "mother_changes": "Some mothers begin noticing the earliest flutters ('quickening') around 16–20 weeks.",
         "mother_care_tips": "Try sleeping on your side with a supportive pillow between your knees.",
-        "daily_baby_note": "Mumma, I love listening to the rhythm of your heart!"
+        "daily_baby_note": "Mommy, I love listening to the rhythm of your heart!"
     },
     {
         "week": 17, "trimester": 2, "size_comparison": "Pomegranate / Pear",
@@ -241,7 +241,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Nerve myelination begins", "Fat stores start forming"],
         "mother_changes": "Round ligament twinges when changing positions quickly.",
         "mother_care_tips": "Move slowly when standing up and stay hydrated.",
-        "daily_baby_note": "Mumma, don't forget to take a little rest today!"
+        "daily_baby_note": "Mommy, don't forget to take a little rest today!"
     },
     {
         "week": 18, "trimester": 2, "size_comparison": "Bell Pepper / Sweet Potato",
@@ -255,7 +255,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Hearing begins", "Yawning and hiccups"],
         "mother_changes": "Mid-pregnancy anatomy ultrasound is often scheduled between weeks 18–22.",
         "mother_care_tips": "Write down any questions you want to ask at your anatomy scan.",
-        "daily_baby_note": "Mumma, I'm learning to hear your gentle voice!"
+        "daily_baby_note": "Mommy, I'm learning to hear your gentle voice!"
     },
     {
         "week": 19, "trimester": 2, "size_comparison": "Mango",
@@ -269,7 +269,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Sensory brain regions specialize", "Vernix caseosa coats skin"],
         "mother_changes": "Skin stretching or mild lower back ache as your center of gravity shifts.",
         "mother_care_tips": "Practice gentle posture care and wear supportive footwear.",
-        "daily_baby_note": "Mumma, I'm as sweet as a ripe mango this week!"
+        "daily_baby_note": "Mommy, I'm as sweet as a ripe mango this week!"
     },
     {
         "week": 20, "trimester": 2, "size_comparison": "Banana",
@@ -283,7 +283,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Halfway point (Week 20)", "Regular sleep-wake cycles"],
         "mother_changes": "Baby movements become clearer for many mothers around this week.",
         "mother_care_tips": "Celebrate halfway! Keep tracking prenatal appointments and balanced meals.",
-        "daily_baby_note": "Happy halfway, Mumma! We are 20 weeks strong!"
+        "daily_baby_note": "Mommy, happy halfway! We are 20 weeks strong!"
     },
     {
         "week": 21, "trimester": 2, "size_comparison": "Carrot",
@@ -297,7 +297,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Eyebrows and eyelids formed", "Coordinated limb movements"],
         "mother_changes": "Possible leg cramps or mild ankle swelling at the end of the day.",
         "mother_care_tips": "Elevate your feet when resting and do gentle ankle rotations.",
-        "daily_baby_note": "Mumma, let's stretch gently and drink some water!"
+        "daily_baby_note": "Mommy, let's stretch gently and drink some water!"
     },
     {
         "week": 22, "trimester": 2, "size_comparison": "Papaya / Coconut",
@@ -311,7 +311,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Sense of touch sharpens", "Grip reflex develops"],
         "mother_changes": "Stretch marks or dry itchy skin on the belly may appear.",
         "mother_care_tips": "Keep skin moisturized and drink plenty of water.",
-        "daily_baby_note": "Mumma, I'm practicing holding onto my tiny hands!"
+        "daily_baby_note": "Mommy, I'm practicing holding onto my tiny hands!"
     },
     {
         "week": 23, "trimester": 2, "size_comparison": "Grapefruit / Large Mango",
@@ -325,7 +325,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Responds to loud sounds", "Surfactant preparation begins"],
         "mother_changes": "Occasional mild Braxton Hicks practice contractions may be felt.",
         "mother_care_tips": "Drink water and rest if you notice mild tightening.",
-        "daily_baby_note": "Mumma, talk or sing to me—I love your voice!"
+        "daily_baby_note": "Mommy, talk or sing to me—I love your voice!"
     },
     {
         "week": 24, "trimester": 2, "size_comparison": "Ear of Corn",
@@ -339,7 +339,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Inner ear balance develops", "Surfactant production begins"],
         "mother_changes": "Glucose screening test is typically scheduled around weeks 24–28.",
         "mother_care_tips": "Enjoy balanced meals with complex carbs, fibre, and protein.",
-        "daily_baby_note": "Mumma, I'm growing steady and strong at 24 weeks!"
+        "daily_baby_note": "Mommy, I'm growing steady and strong at 24 weeks!"
     },
     {
         "week": 25, "trimester": 2, "size_comparison": "Cauliflower / Rutabaga",
@@ -353,7 +353,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Nostrils open", "Hair color and texture begin developing"],
         "mother_changes": "Heartburn or indigestion can increase as the uterus grows upward.",
         "mother_care_tips": "Eat smaller meals and avoid lying flat immediately after eating.",
-        "daily_baby_note": "Mumma, take a slow breath and enjoy a peaceful moment!"
+        "daily_baby_note": "Mommy, take a slow breath and enjoy a peaceful moment!"
     },
     {
         "week": 26, "trimester": 2, "size_comparison": "Butternut Squash / Lettuce",
@@ -367,7 +367,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Eyes begin opening", "Responds to light and sound"],
         "mother_changes": "Lower back discomfort or mild rib soreness.",
         "mother_care_tips": "Gentle prenatal yoga or warm compresses can ease back tension.",
-        "daily_baby_note": "Mumma, I just opened my tiny eyes for the first time!"
+        "daily_baby_note": "Mommy, I just opened my tiny eyes for the first time!"
     },
     {
         "week": 27, "trimester": 2, "size_comparison": "Head of Cauliflower",
@@ -381,7 +381,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["End of Second Trimester", "Brain folds develop rapidly"],
         "mother_changes": "Preparing to enter the third trimester; possible sleep shifts.",
         "mother_care_tips": "Keep hydrated and discuss third-trimester appointment frequency with your doctor.",
-        "daily_baby_note": "Mumma, we are almost at the third trimester!"
+        "daily_baby_note": "Mommy, we are almost at the third trimester!"
     },
     {
         "week": 28, "trimester": 3, "size_comparison": "Eggplant / Large Coconut",
@@ -395,7 +395,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Third Trimester begins", "REM sleep cycles start"],
         "mother_changes": "Shortness of breath on stairs and more frequent prenatal checkups.",
         "mother_care_tips": "Monitor your baby's usual movement pattern and contact your care team if anything feels reduced or different.",
-        "daily_baby_note": "Mumma, I weigh about 1 kg now—hello third trimester!"
+        "daily_baby_note": "Mommy, I weigh about 1 kg now—hello third trimester!"
     },
     {
         "week": 29, "trimester": 3, "size_comparison": "Acorn Squash",
@@ -409,7 +409,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Rapid calcium absorption into bones", "Brain regulates temperature"],
         "mother_changes": "Fatigue may return; heartburn or leg cramps are common.",
         "mother_care_tips": "Include calcium-rich foods like milk, curd, paneer, ragi, or fortified alternatives.",
-        "daily_baby_note": "Mumma, don't forget to put your feet up and rest!"
+        "daily_baby_note": "Mommy, don't forget to put your feet up and rest!"
     },
     {
         "week": 30, "trimester": 3, "size_comparison": "Cabbage",
@@ -423,7 +423,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Bone marrow makes red blood cells", "Brain surface deepens"],
         "mother_changes": "Swelling in feet, vivid dreams, and needing more frequent rest.",
         "mother_care_tips": "Sleep on your left side when comfortable to support circulation.",
-        "daily_baby_note": "Mumma, I'm getting ready to meet you soon!"
+        "daily_baby_note": "Mommy, I'm getting ready to meet you soon!"
     },
     {
         "week": 31, "trimester": 3, "size_comparison": "Coconut / Pineapple",
@@ -437,7 +437,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["All five senses active", "Rapid weight gain phase"],
         "mother_changes": "Braxton Hicks contractions may become more noticeable.",
         "mother_care_tips": "Stay hydrated and note any unusual symptoms for your doctor.",
-        "daily_baby_note": "Mumma, have you had a glass of water recently?"
+        "daily_baby_note": "Mommy, have you had a glass of water recently?"
     },
     {
         "week": 32, "trimester": 3, "size_comparison": "Squash / Jicama",
@@ -451,7 +451,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Nails fully formed", "Often settles into head-down position"],
         "mother_changes": "Bi-weekly prenatal visits often begin around week 32.",
         "mother_care_tips": "Start thinking about your hospital bag and birth preferences.",
-        "daily_baby_note": "Mumma, I'm practicing my breathing every day!"
+        "daily_baby_note": "Mommy, I'm practicing my breathing every day!"
     },
     {
         "week": 33, "trimester": 3, "size_comparison": "Pineapple",
@@ -465,7 +465,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Maternal antibodies transfer", "Bones harden except flexible skull"],
         "mother_changes": "Pelvic pressure, frequent urination, and fatigue.",
         "mother_care_tips": "Take short, gentle rests throughout the day.",
-        "daily_baby_note": "Mumma, thank you for keeping me safe and cozy!"
+        "daily_baby_note": "Mommy, thank you for keeping me safe and cozy!"
     },
     {
         "week": 34, "trimester": 3, "size_comparison": "Cantaloupe",
@@ -479,7 +479,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Central nervous system matures", "Plump cheeks and limbs"],
         "mother_changes": "Fatigue and pelvic discomfort as baby grows.",
         "mother_care_tips": "Practice calm breathing exercises to relax your body.",
-        "daily_baby_note": "Mumma, I'm getting chubbier every week!"
+        "daily_baby_note": "Mommy, I'm getting chubbier every week!"
     },
     {
         "week": 35, "trimester": 3, "size_comparison": "Honeydew Melon",
@@ -493,7 +493,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Kidneys fully developed", "Rapid fat accumulation"],
         "mother_changes": "Weekly or bi-weekly checkups; difficulty finding a comfortable sleep position.",
         "mother_care_tips": "Use pillows for back and belly support while resting.",
-        "daily_baby_note": "Mumma, only a few more weeks until I see your smile!"
+        "daily_baby_note": "Mommy, only a few more weeks until I see your smile!"
     },
     {
         "week": 36, "trimester": 3, "size_comparison": "Papaya / Romaine Lettuce",
@@ -507,7 +507,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Weekly prenatal visits begin", "Digestive system ready"],
         "mother_changes": "Breathing may feel slightly easier if baby drops, with more pelvic pressure.",
         "mother_care_tips": "Have your hospital bag and emergency contacts ready.",
-        "daily_baby_note": "Mumma, we are in the final stretch now!"
+        "daily_baby_note": "Mommy, we are in the final stretch now!"
     },
     {
         "week": 37, "trimester": 3, "size_comparison": "Winter Melon / Swiss Chard",
@@ -521,7 +521,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Early term reached (37 weeks)", "Organs ready for life outside"],
         "mother_changes": "Increased Braxton Hicks, pelvic pressure, and nesting instincts.",
         "mother_care_tips": "Know the signs of labour and when to call your maternity team.",
-        "daily_baby_note": "Mumma, I'm early-term and almost ready to meet you!"
+        "daily_baby_note": "Mommy, I'm early-term and almost ready to meet you!"
     },
     {
         "week": 38, "trimester": 3, "size_comparison": "Leek / Small Watermelon",
@@ -535,7 +535,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Firm grasp reflex", "Final fat insulation layers"],
         "mother_changes": "Swelling, fatigue, and anticipation.",
         "mother_care_tips": "Rest as much as possible and keep nourishing snacks handy.",
-        "daily_baby_note": "Mumma, stay calm and rest—our big day is coming soon!"
+        "daily_baby_note": "Mommy, stay calm and rest—our big day is coming soon!"
     },
     {
         "week": 39, "trimester": 3, "size_comparison": "Mini Watermelon",
@@ -549,7 +549,7 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Full term reached (39 weeks)", "Lungs and brain fully ready"],
         "mother_changes": "Cervical changes and possible early labour signs.",
         "mother_care_tips": "Stay hydrated, rest, and keep in close touch with your maternity team.",
-        "daily_baby_note": "Mumma, I'm full-term and waiting for our first hello!"
+        "daily_baby_note": "Mommy, I'm full-term and waiting for our first hello!"
     },
     {
         "week": 40, "trimester": 3, "size_comparison": "Small Pumpkin / Watermelon",
@@ -563,20 +563,26 @@ WEEKLY_BABY_DATA: List[Dict[str, Any]] = [
         "milestones": ["Estimated Due Date Week", "Ready for birth"],
         "mother_changes": "Anticipation, Braxton Hicks, and readiness for labour.",
         "mother_care_tips": "Follow your doctor's guidance if pregnancy continues past your due date, and report any reduced movements immediately.",
-        "daily_baby_note": "Mumma, A Little Voice. A Lifetime of Love—we're almost together!"
+        "daily_baby_note": "Mommy, A Little Voice. A Lifetime of Love—we're almost together!"
     },
 ]
 
 
 def ensure_baby_development_seeded(db: Session) -> None:
-    """Seed weeks 1-40 educational content if not already present."""
-    existing_count = db.query(BabyDevelopmentContent).count()
-    if existing_count >= 40:
+    """Seed weeks 1-40 educational content and keep daily_baby_note aligned with 'Mommy'."""
+    existing_rows = db.query(BabyDevelopmentContent).all()
+    if len(existing_rows) >= 40:
+        notes_by_week = {item["week"]: item["daily_baby_note"] for item in WEEKLY_BABY_DATA}
+        updated = False
+        for row in existing_rows:
+            if not row.daily_baby_note.lstrip().startswith("Mommy"):
+                row.daily_baby_note = notes_by_week.get(row.week, f"Mommy, {row.daily_baby_note}")
+                updated = True
+        if updated:
+            db.commit()
         return
 
-    existing_weeks = {
-        row[0] for row in db.query(BabyDevelopmentContent.week).all()
-    }
+    existing_weeks = {row.week for row in existing_rows}
     to_insert = [
         BabyDevelopmentContent(**item)
         for item in WEEKLY_BABY_DATA

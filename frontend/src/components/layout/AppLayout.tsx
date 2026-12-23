@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Menu, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Sidebar } from './Sidebar';
@@ -9,6 +10,16 @@ interface AppLayoutProps {
 
 export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
+
+  if (isDashboard) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-[#FFE6F0] via-[#FFD8E8] to-[#FFF2F7]">
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#FFFAFC] via-[#FFF6F9] to-[#FCE4EC]/50">

@@ -8,91 +8,100 @@ from app.models.baby_voice import BabyVoiceMessage, ReminderSchedule
 BABY_VOICE_TEMPLATES = [
     {
         "category": "morning_greeting",
-        "title": "Good Morning, Mama",
+        "title": "Hiii Mommy!",
         "message_text": (
-            "Good morning, {mother_name}! It's me, {baby_name}, growing strong in week {week}. "
-            "Thank you for taking such loving care of us today. Let's start with a deep breath and a smile."
+            "Mommyyy! Hiii Mommy! I'm so happy you're here! "
+            "Shall we spend some lovely time together?"
+        ),
+        "voice_mood": "excited",
+    },
+    {
+        "category": "morning_greeting",
+        "title": "Good Morning, Mommy!",
+        "message_text": (
+            "Mommy! Good morning! Did you sleep well? "
+            "It's me, {baby_name}, growing strong in week {week}!"
         ),
         "voice_mood": "happy",
     },
     {
         "category": "morning_greeting",
-        "title": "Sunshine & Stretches",
+        "title": "Little Adventure Today",
         "message_text": (
-            "Rise and shine, {mother_name}! I'm cozy and safe inside. "
-            "A gentle stretch and a warm glass of water will make both of us feel wonderful this morning."
+            "Mommy! Are you ready for our little adventure? "
+            "I'm cozy and safe inside... let's make today a beautiful day!"
         ),
         "voice_mood": "excited",
     },
     {
         "category": "hydration",
-        "title": "Water Break for Two",
+        "title": "Water Break Together",
         "message_text": (
-            "Hi {mother_name}, {baby_name} here! Little reminder to take a few slow sips of water. "
-            "Staying hydrated helps my cozy amniotic home stay healthy and fresh."
+            "Mommy, don't forget to drink some water! "
+            "Little slow sips help keep my cozy home so fresh and happy."
         ),
         "voice_mood": "calm",
     },
     {
         "category": "hydration",
-        "title": "Refresh & Glow",
+        "title": "Sip & Glow",
         "message_text": (
-            "Mama, let's toast with a glass of clean water or fresh coconut water! "
-            "Every sip nourishes both your energy and my growing body in week {week}."
+            "Mommy, let's toast with a glass of clean water or fresh coconut water! "
+            "Every sip nourishes both of us in week {week}."
         ),
         "voice_mood": "happy",
     },
     {
         "category": "nutrition",
-        "title": "Nourishing Bite & Vitamins",
+        "title": "Yummy Time & Vitamins",
         "message_text": (
-            "Yum, time to fuel up, {mother_name}! Whether it's dal, greens, fruit, or your prenatal vitamins, "
-            "every nourishing bite helps {baby_name} grow stronger each day."
+            "Mommy, it's yummy time! Whether it's dal, greens, fruit, or your prenatal vitamins, "
+            "every nourishing bite helps me grow stronger each day."
         ),
         "voice_mood": "happy",
     },
     {
         "category": "nutrition",
-        "title": "Iron & Folate Boost",
+        "title": "Growing Big & Strong",
         "message_text": (
-            "Hello {mother_name}! Don't forget your balanced meal and prescribed supplements today. "
-            "Your healthy choices give me the building blocks I need in week {week}."
+            "Mommy, shall we check how big I'm growing today? "
+            "Don't forget your balanced meal and prescribed supplements for week {week}."
         ),
         "voice_mood": "calm",
     },
     {
         "category": "movement_check",
-        "title": "Hello From Inside",
+        "title": "I Love Your Voice",
         "message_text": (
-            "Hey {mother_name}, it's {baby_name}! Take a quiet moment to rest your hand on your belly and say hello. "
-            "If you feel any gentle flutters or kicks today, you can log them in our journal."
+            "Mommy, I love hearing your voice! "
+            "Rest your hand on your belly and say hello... I might even wiggle back!"
         ),
         "voice_mood": "excited",
     },
     {
         "category": "rest_relaxation",
-        "title": "Pause & Breathe",
+        "title": "Cozy Breath Together",
         "message_text": (
-            "{mother_name}, you've been doing so much. Please sit comfortably, drop your shoulders, "
+            "Mommy, you've been doing so much. Please sit comfortably, drop your shoulders, "
             "and take three slow breaths with me. When you feel calm, I feel calm too."
         ),
         "voice_mood": "calm",
     },
     {
         "category": "bedtime",
-        "title": "Sweet Dreams, Mama",
+        "title": "Sweet Dreams, Mommy",
         "message_text": (
-            "Goodnight, {mother_name}. Thank you for another day of warmth, nourishment, and love. "
-            "Rest peacefully on your side—{baby_name} will be right here dreaming beside you."
+            "Mommy, goodnight... Thank you for another day of warmth, nourishment, and love. "
+            "Rest peacefully on your side—I'll be right here dreaming beside you."
         ),
         "voice_mood": "calm",
     },
     {
         "category": "encouragement",
-        "title": "You Are Doing Amazing",
+        "title": "I Missed Talking to You",
         "message_text": (
-            "Just a little whisper from {baby_name} in week {week}: you don't have to be perfect, {mother_name}. "
-            "Your love and care are already everything I need."
+            "Mommy, I missed talking to you! Just a little whisper in week {week}: "
+            "you don't have to be perfect... your love is already everything I need."
         ),
         "voice_mood": "happy",
     },
@@ -127,13 +136,31 @@ DEFAULT_REMINDER_TEMPLATES = [
 
 
 def ensure_baby_voice_seeded(db: Session) -> None:
-    """Seed medically reviewed Baby Voice templates if the table is empty."""
-    existing = db.query(BabyVoiceMessage.id).first()
-    if existing:
+    """Seed or refresh Baby Voice templates so every message addresses the user as Mommy."""
+    existing_rows = db.query(BabyVoiceMessage).order_by(BabyVoiceMessage.id.asc()).all()
+    if not existing_rows:
+        for item in BABY_VOICE_TEMPLATES:
+            db.add(BabyVoiceMessage(**item, is_active=True))
+        db.commit()
         return
-    for item in BABY_VOICE_TEMPLATES:
-        db.add(BabyVoiceMessage(**item, is_active=True))
-    db.commit()
+
+    # Refresh legacy templates that used {mother_name}, Mama, or didn't start with Mommy
+    needs_refresh = any(
+        "{mother_name}" in row.message_text
+        or not row.message_text.lstrip().startswith("Mommy")
+        for row in existing_rows
+    )
+    if needs_refresh:
+        for idx, item in enumerate(BABY_VOICE_TEMPLATES):
+            if idx < len(existing_rows):
+                existing_rows[idx].category = item["category"]
+                existing_rows[idx].title = item["title"]
+                existing_rows[idx].message_text = item["message_text"]
+                existing_rows[idx].voice_mood = item["voice_mood"]
+                existing_rows[idx].is_active = True
+            else:
+                db.add(BabyVoiceMessage(**item, is_active=True))
+        db.commit()
 
 
 def ensure_user_reminders_seeded(db: Session, user_id: int) -> None:
@@ -157,18 +184,21 @@ def ensure_user_reminders_seeded(db: Session, user_id: int) -> None:
 
 def personalize_message(
     template_text: str,
-    mother_name: str,
-    baby_nickname: Optional[str],
-    current_week: int,
+    mother_name: str = "Mommy",
+    baby_nickname: Optional[str] = None,
+    current_week: int = 12,
 ) -> str:
-    """Format a Baby Voice template with the mother's first name, baby nickname, and week."""
-    first_name = (mother_name or "Mama").strip().split()[0]
+    """Format a Baby Voice template; always addresses the mother as 'Mommy' (never by personal name)."""
+    _ = mother_name  # Intentionally unused: the baby always calls the user "Mommy"
     baby_name = (baby_nickname or "Little One").strip()
-    return template_text.format(
-        mother_name=first_name,
+    formatted = template_text.format(
+        mother_name="Mommy",
         baby_name=baby_name,
         week=current_week,
-    )
+    ).strip()
+    if not formatted.startswith("Mommy"):
+        formatted = f"Mommy, {formatted}"
+    return formatted
 
 
 def _parse_hhmm(value: str) -> time:
