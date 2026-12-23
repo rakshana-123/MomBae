@@ -178,127 +178,110 @@ export const DashboardPage: React.FC = () => {
         </svg>
 
         {/* Main Scrollable Content */}
-        <div className="relative z-10 flex-1 px-4 pt-2.5 pb-6 space-y-3">
-          {/* 2. iOS Status Bar */}
-          <div className="flex items-center justify-between px-2 text-[13px] font-bold text-[#1A1015]">
-            <span>9:41</span>
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <svg viewBox="0 0 18 12" className="h-3 w-4">
-                <rect x="1" y="7" width="2.5" height="4" rx="0.8" fill="currentColor" />
-                <rect x="5" y="5" width="2.5" height="6" rx="0.8" fill="currentColor" />
-                <rect x="9" y="3" width="2.5" height="8" rx="0.8" fill="currentColor" />
-                <rect x="13" y="1" width="2.5" height="10" rx="0.8" fill="currentColor" />
-              </svg>
-              <svg viewBox="0 0 16 12" className="h-3 w-3.5">
-                <path d="M1.5 4.2a9.5 9.5 0 0 1 13 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <path d="M4.2 6.8a5.8 5.8 0 0 1 7.6 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <circle cx="8" cy="10" r="1.2" fill="currentColor" />
-              </svg>
-              <svg viewBox="0 0 24 12" className="h-3 w-5">
-                <rect x="1" y="1.5" width="19" height="9" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                <rect x="2.8" y="3.2" width="15.4" height="5.6" rx="1" fill="currentColor" />
-                <rect x="21" y="4" width="1.8" height="4" rx="0.8" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
-
-          {/* 3. Brand Header */}
-          <div className="flex items-start justify-between pt-0.5">
-            <div className="flex items-center gap-1.5">
-              {/* Pink line-art mother-and-baby logo */}
-              <svg viewBox="0 0 52 52" className="h-11 w-11 shrink-0 text-[#E94F91]" aria-hidden="true">
-                <path
-                  d="M25 11.5c3.3 0 5.7 2.4 5.7 5.4 0 2.4-1.5 4.3-3.5 5.1 3.7 1.2 6.2 4.5 6.2 8.4v3.6c0 1.1-.9 2-2 2H17.5c-1.7 0-3-1.3-3-3 0-4.6 3-8.5 7.4-9.8-2.1-.9-3.6-3.1-3.6-5.7 0-3.3 2.6-6 6.7-6Z"
-                  fill="#F39BC1"
-                  fillOpacity="0.22"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="31" cy="25" r="3.2" fill="currentColor" />
-                <path
-                  d="M38 9c0-1.4 1.8-2 2.7-.9.8-1.1 2.7-.5 2.7.9 0 1.7-2.7 3.3-2.7 3.3S38 10.7 38 9Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-              </svg>
-              <div>
-                <div className="flex items-center gap-1">
-                  <span
-                    className="text-[26px] leading-none font-bold text-[#D9367D]"
-                    style={{ fontFamily: "'Dancing Script', cursive" }}
-                  >
-                    Mom Bae
-                  </span>
-                  <Heart className="h-3.5 w-3.5 fill-none stroke-[#E94F91] stroke-[2] -mt-2.5" />
-                  <Heart className="h-2.5 w-2.5 fill-none stroke-[#F39BC1] stroke-[2] mt-1" />
+        <div className="relative z-10 flex-1 px-4 pt-4 pb-6 space-y-3">
+          {/* Header: Brand Bar + Aligned Hero Row */}
+          <div className="space-y-2">
+            {/* Top Bar: Logo + Bell & Settings */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="relative shrink-0">
+                  <svg viewBox="0 0 52 52" className="h-11 w-11 text-[#E94F91]" aria-hidden="true">
+                    <path
+                      d="M25 11.5c3.3 0 5.7 2.4 5.7 5.4 0 2.4-1.5 4.3-3.5 5.1 3.7 1.2 6.2 4.5 6.2 8.4v3.6c0 1.1-.9 2-2 2H17.5c-1.7 0-3-1.3-3-3 0-4.6 3-8.5 7.4-9.8-2.1-.9-3.6-3.1-3.6-5.7 0-3.3 2.6-6 6.7-6Z"
+                      fill="#F39BC1"
+                      fillOpacity="0.22"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx="31" cy="25" r="3.2" fill="currentColor" />
+                  </svg>
+                  <Heart className="absolute -top-0.5 -right-0.5 h-3 w-3 fill-none stroke-[#E94F91] stroke-[2]" />
                 </div>
-                <p className="text-[10.5px] font-medium tracking-wide text-[#806477]">
-                  Together, Always.
-                </p>
+
+                <div>
+                  <div className="flex items-center gap-1">
+                    <span
+                      className="text-[28px] leading-none font-bold text-[#D9367D]"
+                      style={{ fontFamily: "'Dancing Script', cursive" }}
+                    >
+                      Mom Bae
+                    </span>
+                    <Heart className="h-3.5 w-3.5 fill-none stroke-[#E94F91] stroke-[2.2] -mt-2.5" />
+                  </div>
+                  <p className="text-[10.5px] font-medium tracking-wide text-[#806477] mt-0.5">
+                    Nurture • Care • Grow
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <Link
+                  to="/baby-voice"
+                  className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFFFF]/95 border border-[#F8D5E5] text-[#48172F] shadow-sm hover:bg-white transition"
+                  aria-label="Notifications"
+                >
+                  <Bell className="h-4 w-4" />
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E94F91] px-1 text-[10px] font-bold text-white">
+                    {alertCount > 0 ? alertCount : 2}
+                  </span>
+                </Link>
+
+                <Link
+                  to="/settings"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFFFF]/95 border border-[#F8D5E5] text-[#48172F] shadow-sm hover:bg-white transition"
+                  aria-label="Settings"
+                >
+                  <Settings className="h-4 w-4" />
+                </Link>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-0.5">
-              <Link
-                to="/baby-voice"
-                className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFFFF]/95 border border-[#F8D5E5] text-[#48172F] shadow-sm hover:bg-white transition"
-                aria-label="Notifications"
-              >
-                <Bell className="h-4 w-4" />
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E94F91] px-1 text-[10px] font-bold text-white">
-                  {alertCount > 0 ? alertCount : 2}
-                </span>
-              </Link>
+            {/* Hero Row: Greeting (Left) + Mother & Baby Portrait (Right) */}
+            <div className="grid grid-cols-[1.08fr_0.92fr] items-center gap-2 pt-1">
+              <div className="space-y-1">
+                <h1 className="text-[22px] leading-tight font-bold text-[#48172F]">
+                  Hello, {firstName}!{' '}
+                  <span aria-hidden="true" className="text-[17px]">
+                    💕
+                  </span>
+                </h1>
+                <p className="text-[12.5px] leading-snug text-[#806477]">
+                  You’re doing an amazing job for your little one!
+                </p>
+                <svg viewBox="0 0 130 26" className="h-5 w-32 text-[#E94F91]/85 pt-0.5" aria-hidden="true">
+                  <path
+                    d="M 4 19 Q 38 24 62 14 C 70 10, 66 2, 58 6 C 52 9, 56 19, 70 19 Q 96 19 124 14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                {!preg.onboarding_completed && (
+                  <Link
+                    to="/onboarding"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#E94F91] px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm hover:bg-[#D9367D] transition"
+                  >
+                    Complete Setup <ChevronRight className="h-3 w-3" />
+                  </Link>
+                )}
+              </div>
 
-              <Link
-                to="/settings"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFFFF]/95 border border-[#F8D5E5] text-[#48172F] shadow-sm hover:bg-white transition"
-                aria-label="Settings"
-              >
-                <Settings className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* 4. Hero Greeting (Left) + Mother & Baby Portrait (Right) */}
-          <div className="grid grid-cols-[1.08fr_0.92fr] items-end gap-1 pt-1">
-            <div className="space-y-1 pb-2">
-              <h1 className="text-[24px] leading-tight font-bold text-[#48172F]">
-                Hello, {firstName}!{' '}
-                <span aria-hidden="true" className="text-[18px]">
-                  💕
-                </span>
-              </h1>
-              <p className="text-[12.5px] leading-snug text-[#806477]">
-                You’re doing an amazing job
-                <br />
-                for your little one!
-              </p>
-              {!preg.onboarding_completed && (
-                <Link
-                  to="/onboarding"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#E94F91] px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm hover:bg-[#D9367D] transition"
-                >
-                  Complete Setup <ChevronRight className="h-3 w-3" />
-                </Link>
-              )}
-            </div>
-
-            <div className="relative -mr-4 -mt-8 flex justify-end pointer-events-none">
-              <img
-                src="/images/hero-mother-baby.jpg"
-                alt="Mother gently holding her smiling baby"
-                className="h-44 w-full object-cover object-top"
-                style={{
-                  maskImage:
-                    'radial-gradient(ellipse 88% 90% at 62% 45%, #000 55%, transparent 100%)',
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 88% 90% at 62% 45%, #000 55%, transparent 100%)',
-                }}
-              />
+              <div className="relative -mr-3 flex justify-end pointer-events-none">
+                <img
+                  src="/images/hero-mother-baby.jpg"
+                  alt="Mother gently holding her smiling baby"
+                  className="h-40 w-full object-cover object-top"
+                  style={{
+                    maskImage:
+                      'radial-gradient(ellipse 68% 74% at 54% 48%, #000 32%, rgba(0,0,0,0.45) 62%, transparent 92%)',
+                    WebkitMaskImage:
+                      'radial-gradient(ellipse 68% 74% at 54% 48%, #000 32%, rgba(0,0,0,0.45) 62%, transparent 92%)',
+                  }}
+                />
+              </div>
             </div>
           </div>
 
